@@ -19,5 +19,7 @@
     <modules>
         <module>order-consumer</module>
         <module>product-provider</module>
+        <module>department-provider</module>
+        <module>employee-consumer</module>
     </modules>
 </project>
