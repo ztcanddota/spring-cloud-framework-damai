@@ -2,26 +2,30 @@ package com.example.synchronizedcase;
 
 /**
  * @program: toolkit
- * @description: 开启10个线程，每个线程中循环100次对result变量进行++自增，主线程等待10s后输出result值结果
- *               将synchronized添加在静态方法上，则锁的范围为此静态方法的类，此范围大于实例对象范围
+ * @description: 
+ * 开启2个线程，一个线程中加上synchronized对象锁，循环50000次对result变量进行++自增，
+ * 另一个线程不加synchronized，循环50000次对result变量进行++自增，
+ * 主线程等待10s后输出result值结果 
  * @author: lk
  * @create: 2023-04-23
  **/
 public class SynchronizedCase5 {
     private static Integer result = 0;
     
-    public static synchronized void increment(){
-        for (int j = 0; j < 100; j++) {
-            result++;
-        }
-    }
-    
     public static void main(String[] args) {
-        for (int i = 0; i < 10; i++) {
-            new Thread(() -> {
-                SynchronizedCase5.increment();
-            }).start();
-        }
+        Object object = new Object();
+        new Thread(() -> {
+            synchronized (object) {
+                for (int j = 0; j < 50000; j++) {
+                    result++;
+                }
+            }
+        }).start();
+        new Thread(() -> {
+            for (int j = 0; j < 50000; j++) {
+                result++;
+            }
+        }).start();
         try {
             Thread.sleep(10000);
         } catch (InterruptedException e) {
