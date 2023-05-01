@@ -22,5 +22,6 @@
         <module>department-provider</module>
         <module>employee-consumer</module>
         <module>gateway</module>
+        <module>channel-data</module>
     </modules>
 </project>
