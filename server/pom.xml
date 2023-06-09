@@ -17,10 +17,10 @@
     <description>测试</description>
 
     <modules>
-        <module>order-consumer</module>
-        <module>product-provider</module>
-        <module>department-provider</module>
-        <module>employee-consumer</module>
+        <module>order</module>
+        <module>product</module>
+        <module>department</module>
+        <module>employee</module>
         <module>gateway</module>
         <module>channel-data</module>
         <module>user</module>
