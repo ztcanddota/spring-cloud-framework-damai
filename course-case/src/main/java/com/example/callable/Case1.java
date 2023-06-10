@@ -11,7 +11,7 @@ import java.util.concurrent.FutureTask;
  **/
 public class Case1 {
 
-    public static void main(String[] args) throws ExecutionException, InterruptedException {
+    public static void main(String[] args) {
         FutureTask task = new FutureTask(() -> {
             System.out.println("执行call方法开始");
             Thread.sleep(3000);
@@ -20,6 +20,12 @@ public class Case1 {
         });
         new Thread(task).start();
         System.out.println("执行main线程任务");
-        System.out.println("获取call方法结果:"+task.get());
+        try {
+            System.out.println("获取call方法结果:"+task.get());
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        } catch (ExecutionException e) {
+            e.printStackTrace();
+        }
     }
 }
