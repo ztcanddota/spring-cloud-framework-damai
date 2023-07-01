@@ -1,12 +1,11 @@
 package com.example.enums;
 
 /**
- * @author ：chenweiwei
- * @date ：Created in 2021/5/6 15:48
- * @description：账号状态
- * @modified By：
- * @version: 2.0.0$
- */
+ * @program: toolkit
+ * @description:
+ * @author: k
+ * @create: 2023-06-03
+ **/
 public enum RuleStatus {
     RUN(1,"正常"),
     STOP(0,"禁用")
