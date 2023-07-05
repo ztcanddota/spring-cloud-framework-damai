@@ -112,7 +112,7 @@
         </dependency>
         <dependency>
             <groupId>com.example</groupId>
-            <artifactId>channel-data-client</artifactId>
+            <artifactId>base-data-client</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>
