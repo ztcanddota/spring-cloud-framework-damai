@@ -2,6 +2,8 @@ package com.example.vo;
 
 import lombok.Data;
 
+import java.util.Date;
+
 /**
  * @program: toolkit
  * @description:
@@ -12,18 +14,22 @@ import lombok.Data;
 public class RuleVo {
     
     private String id;
-
-    private Integer statisticTime;
-
-    private Integer statisticTimeType;
-
-    private Integer thresholdValue;
-
-    private Integer limitTime;
-
-    private Integer limitTimeType;
-
+    
+    private Integer statTime;
+    
+    private Integer statTimeType;
+    
+    private Integer threshold;
+    
+    private Integer effectiveTime;
+    
+    private Integer effectiveTimeType;
+    
+    private String limitApi;
+    
     private String message;
     
     private Integer status;
+    
+    private Date createTime;
 }

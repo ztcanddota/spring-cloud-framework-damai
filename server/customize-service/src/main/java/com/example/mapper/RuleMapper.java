@@ -10,4 +10,6 @@ import com.example.entity.Rule;
  * @create: 2023-06-30
  **/
 public interface RuleMapper extends BaseMapper<Rule> {
+    
+    int delAll();
 }
