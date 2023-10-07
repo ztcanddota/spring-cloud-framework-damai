@@ -17,8 +17,8 @@
     <modules>
         <module>api-stat-system</module>
 		<module>api-stat-common</module>
-        <module>api-stat-reported-single-service</module>
-        <module>api-stat-reported-cloud-service</module>
+        <module>api-stat-reported</module>
+        <module>api-stat-example</module>
     </modules>
 
 </project>
