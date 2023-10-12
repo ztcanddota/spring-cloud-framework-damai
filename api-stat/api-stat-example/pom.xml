@@ -16,7 +16,7 @@
 
     <modules>
         <module>api-stat-example-single-service</module>
-        <module>api-stat-example-cloud-service</module>
+        <module>api-stat-example-cloud</module>
     </modules>
 
 </project>
