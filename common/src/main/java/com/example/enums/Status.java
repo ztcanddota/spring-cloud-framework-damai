@@ -6,6 +6,7 @@ package com.example.enums;
  * @author: 星哥
  * @create: 2023-06-03
  **/
+
 public enum Status {
     RUN(1,"正常"),
     STOP(0,"禁用")
@@ -23,19 +24,11 @@ public enum Status {
     public Integer getCode() {
         return code;
     }
-
-    public void setCode(Integer code) {
-        this.code = code;
-    }
-
+    
     public String getMsg() {
         return this.msg == null ? "" : this.msg;
     }
-
-    public void setMsg(String msg) {
-        this.msg = msg;
-    }
-
+    
     public static String getMsg(Integer code) {
         for (Status re : Status.values()) {
             if (re.code.intValue() == code.intValue()) {
