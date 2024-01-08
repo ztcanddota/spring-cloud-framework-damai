@@ -25,6 +25,11 @@ public class TicketCategory extends BaseData implements Serializable {
      * 主键id
      */
     private Long id;
+    
+    /**
+     * 节目表id
+     */
+    private Long programId;
 
     /**
      * 介绍
@@ -35,4 +40,18 @@ public class TicketCategory extends BaseData implements Serializable {
      * 价格
      */
     private BigDecimal price;
+    
+    /**
+     * 以下是业务字段
+     * */
+    
+    /**
+     * 最低价格
+     */
+    private BigDecimal minPrice;
+    
+    /**
+     * 最高价格
+     */
+    private BigDecimal maxPrice;
 }
