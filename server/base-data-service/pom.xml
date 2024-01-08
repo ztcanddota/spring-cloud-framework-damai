@@ -124,7 +124,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
-                    <mainClass>com.example.BaseDataApplication</mainClass>
+                    <mainClass>com.example.ProgramApplication</mainClass>
                 </configuration>
                 <executions>
                     <execution>
