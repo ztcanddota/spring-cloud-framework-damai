@@ -7,10 +7,10 @@ package com.example.enums;
  * @create: 2023-06-03
  **/
 public enum AreaType {
-    province(1,"省"),
-    municipalities(2,"市"),
+    PROVINCE(1,"省"),
+    MUNICIPALITIES(2,"市"),
     
-    prefecture(3,"区或县"),
+    PREFECTURE(3,"区或县"),
     ;
 
     private Integer code;
