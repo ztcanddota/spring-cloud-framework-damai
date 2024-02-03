@@ -51,6 +51,6 @@ public class ProgramExistCheckHandler extends AbstractComposite<ProgramOrderCrea
     
     @Override
     public Integer executeOrder() {
-        return 2;
+        return 3;
     }
 }
