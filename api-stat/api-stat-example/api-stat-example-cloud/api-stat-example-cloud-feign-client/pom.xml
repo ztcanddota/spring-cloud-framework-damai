@@ -24,12 +24,12 @@
     <dependencies>
         <dependency>
             <groupId>com.example</groupId>
-            <artifactId>common</artifactId>
+            <artifactId>damai-common</artifactId>
             <version>${revision}</version>
         </dependency>
         <dependency>
             <groupId>com.example</groupId>
-            <artifactId>service-common</artifactId>
+            <artifactId>damai-service-common</artifactId>
             <version>${revision}</version>
             <optional>true</optional>
         </dependency>
