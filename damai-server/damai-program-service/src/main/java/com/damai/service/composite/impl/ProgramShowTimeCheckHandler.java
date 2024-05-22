@@ -23,6 +23,7 @@ public class ProgramShowTimeCheckHandler extends AbstractProgramCheckHandler {
     
     @Autowired
     private RedisCache redisCache;
+    
     @Override
     protected void execute(final ProgramOrderCreateDto programOrderCreateDto) {
         ProgramShowTime programShowTime = redisCache.get(RedisKeyBuild.createRedisKey(RedisKeyManage.PROGRAM_SHOW_TIME
