@@ -1,9 +1,14 @@
 package com.damai.controller;
 
+import com.alibaba.fastjson.JSON;
+import com.damai.client.BaseDataClient;
 import com.damai.common.ApiResponse;
+import com.damai.dto.AreaGetDto;
+import com.damai.dto.TestDto;
 import com.damai.dto.TestSendDto;
 import com.damai.service.TestService;
 import com.damai.service.scheduletask.ProgramDataTask;
+import com.damai.vo.AreaVo;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +31,9 @@ public class TestController {
 
     @Autowired
     private ProgramDataTask programDataTask;
+    
+    @Autowired
+    private BaseDataClient baseDataClient;
 
     @Operation(summary  = "重置消息计数器")
     @PostMapping(value = "/reset")
@@ -37,6 +45,15 @@ public class TestController {
     @PostMapping(value = "/task/execute")
     public ApiResponse<Boolean> taskExecute() {
         programDataTask.executeTask();
+        return ApiResponse.ok();
+    }
+    
+    @PostMapping(value = "/test")
+    public ApiResponse<Void> test(@Valid @RequestBody TestDto testDto){
+        AreaGetDto areaGetDto = new AreaGetDto();
+        areaGetDto.setId(testDto.getId());
+        ApiResponse<AreaVo> apiResponse = baseDataClient.getById(areaGetDto);
+        JSON.toJSONString(apiResponse);
         return ApiResponse.ok();
     }
 }
