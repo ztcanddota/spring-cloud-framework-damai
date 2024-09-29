@@ -46,16 +46,12 @@ public class JacksonCustom implements Jackson2ObjectMapperBuilderCustomizer, Ord
     public void customize(Jackson2ObjectMapperBuilder builder) {
         builder.serializationInclusion(Include.ALWAYS);
         
-        //允许单引号、允许不带引号的字段名称
         builder.featuresToEnable(Feature.ALLOW_SINGLE_QUOTES);
         builder.featuresToEnable(Feature.ALLOW_UNQUOTED_FIELD_NAMES);
         
-        
         SimpleModule[] simpleModules = new SimpleModule[9];
         
-        //添加自定义的序列化器处理空值
         simpleModules[0] = new SimpleModule().setSerializerModifier(new JsonCustomSerializer());
-        //将Date类型日期转换为字符串
         simpleModules[1] = new SimpleModule().addSerializer(Date.class, new JsonSerializer<Date>() {
 
             @Override
@@ -67,20 +63,14 @@ public class JacksonCustom implements Jackson2ObjectMapperBuilderCustomizer, Ord
             }
 
         });
-        //将Date类型时间格式转换反序列化
         simpleModules[2] = new SimpleModule().addDeserializer(Date.class, new DateJsonDeserializer());
-        //将LocalDateTime进行格式化和序列化
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(dateTimeFormat);
         simpleModules[3] = new SimpleModule().addSerializer(LocalDateTime.class, new LocalDateTimeSerializer(dateTimeFormatter));
         simpleModules[4] = new SimpleModule().addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(dateTimeFormatter));
-        //将LocalDate进行格式化和序列化
-        //默认日期格式
         String dateFormat = "yyyy-MM-dd";
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern(dateFormat);
         simpleModules[5] = new SimpleModule().addSerializer(LocalDate.class, new LocalDateSerializer(dateFormatter));
         simpleModules[6] = new SimpleModule().addDeserializer(LocalDate.class, new LocalDateDeserializer(dateFormatter));
-        //将LocalTime进行格式化和序列化
-        //默认时间格式
         String timeFormat = "HH:mm:ss";
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern(timeFormat);
         simpleModules[7] = new SimpleModule().addSerializer(LocalTime.class, new LocalTimeSerializer(timeFormatter));
@@ -88,13 +78,9 @@ public class JacksonCustom implements Jackson2ObjectMapperBuilderCustomizer, Ord
         
         builder.modules(simpleModules);
         
-        //设置时区
         builder.timeZone(TimeZone.getDefault());
-        //允许有未知的属性
         builder.featuresToDisable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
-        //允许包含不带引号的控制字符
         builder.featuresToEnable(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS.mappedFeature());
-        //数字转换为字符串
         builder.featuresToEnable(JsonWriteFeature.WRITE_NUMBERS_AS_STRINGS.mappedFeature());
     }
 
